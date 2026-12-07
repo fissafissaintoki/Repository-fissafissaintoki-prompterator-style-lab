@@ -21,11 +21,11 @@ Mobile PWA zur Krypto-Marktbeobachtung.
 
 ## GitHub Pages
 
-Das vorhandene Workflow `.github/workflows/deploy-pages.yml` heißt „Deploy KYRON Aircraft Forge Mobile“. Es startet bei Pushes auf `main` oder manuell und verwendet GitHub Actions zum Konfigurieren von Pages, Hochladen des Repository-Stammverzeichnisses als Artefakt und Ausführen des Pages-Deployments.
+Der Workflow `.github/workflows/deploy-pages.yml` heißt „Deploy KYRON Aircraft Forge Mobile“. Dieser Änderungsvorschlag stellt ihn auf ausschließlich manuelle Ausführung um und entfernt die automatische Erstellung einer Pages-Site. Für ein Deployment muss der Repository-Owner Pages vorher in den Repository-Einstellungen konfigurieren und GitHub Actions als Quelle auswählen. Der Workflow lädt dann das Repository-Stammverzeichnis als Artefakt hoch und führt das Pages-Deployment aus.
 
-Zum Prüfzeitpunkt (07.12.2026) meldeten die Repository-Metadaten `has_pages: false`; der letzte aufgeführte Pages-Workflow-Lauf (30172394672) schlug fehl. Seine historischen Job-Logs sind nicht mehr abrufbar, daher ist die Ursache unbekannt. Die Dateien in diesem Repository sind vorhanden; eine erreichbare gehostete Website ist damit nicht bestätigt.
+Der [Workflow-Lauf 47743348403](https://github.com/fissafissaintoki/Repository-fissafissaintoki-prompterator-style-lab/actions/runs/47743348403) auf `main` schlug am 07.12.2026 bei „Configure Pages“ fehl: Laut [Job-Log](https://github.com/fissafissaintoki/Repository-fissafissaintoki-prompterator-style-lab/actions/runs/47743348403/job/146379435816) ergab die Site-Abfrage „Not Found“ und die automatische Erstellung „Resource not accessible by integration“. Upload und Deployment wurden übersprungen. Die Ursache des älteren fehlgeschlagenen Laufs 30172394672 bleibt unbekannt, da seine historischen Job-Logs nicht mehr abrufbar sind. Die oben verlinkten Quelldateien sind im Repository vorhanden; eine erreichbare gehostete Website ist damit nicht bestätigt.
 
-Eine etwaige Aktivierung oder Konfiguration von Pages sowie ein manueller Workflow-Lauf sind Entscheidungen und Handlungen der Repository-Verantwortlichen. Nichts davon wurde im Rahmen dieser Dokumentationsänderung ausgeführt.
+Aktivierung und Konfiguration von Pages bleiben unter Kontrolle des Repository-Owners; auch ein manueller Workflow-Lauf ist eine Entscheidung der Repository-Verantwortlichen. Nichts davon wird durch diesen Änderungsvorschlag ausgeführt.
 
 ## Governance
 
