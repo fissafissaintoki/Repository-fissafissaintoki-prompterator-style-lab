@@ -1,8 +1,6 @@
 name: Deploy KYRON Aircraft Forge Mobile
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,9 +23,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+
+      - name: Explain Pages configuration failure
+        if: ${{ failure() && steps.pages.outcome == 'failure' }}
+        run: |
+          echo "::error::Pages could not be configured or accessed. Ask the repository owner to configure GitHub Pages with GitHub Actions as the source and verify access in repository Settings > Pages."
+          exit 1
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
